@@ -1,0 +1,16 @@
+
+<form [formGroup]="investmentForm" (ngSubmit)="onSubmit()">
+  <label>Asset Type: <input formControlName="assetType" /></label>
+  <div *ngIf="submitted && investmentForm.get('assetType')?.invalid">Required</div>
+
+  <label>Quantity: <input type="number" formControlName="quantity" /></label>
+  <div *ngIf="submitted && investmentForm.get('quantity')?.invalid">Min 1</div>
+
+  <label>Price: <input type="number" formControlName="price" /></label>
+  <div *ngIf="submitted && investmentForm.get('price')?.invalid">Min 0.01</div>
+
+  <label>Purchase Date: <input type="date" formControlName="purchaseDate" /></label>
+  <div *ngIf="submitted && investmentForm.get('purchaseDate')?.invalid">Required</div>
+
+  <button type="submit">Submit</button>
+</form>
